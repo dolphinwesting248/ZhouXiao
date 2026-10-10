@@ -1,0 +1,17 @@
+{
+  "name": "zhouxiao",
+  "version": "1.0.0",
+  "private": true,
+  "description": "昼晓健康管理应用",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "dev:server": "npm run dev --workspace server",
+    "dev:web": "npm run dev --workspace web",
+    "build": "npm run build --workspace web && npm run build --workspace server",
+    "typecheck": "npm run typecheck --workspace web && npm run typecheck --workspace server",
+    "start": "npm run start --workspace server"
+  }
+}
