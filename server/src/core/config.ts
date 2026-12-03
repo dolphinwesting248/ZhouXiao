@@ -18,8 +18,8 @@ const envSchema = z.object({
   SMTP_PASS: z.string(),
   LLM_BASE_URL: z.string().url(),
   LLM_API_KEY: z.string().min(1, '请填写模型服务 API Key'),
-  LLM_CHAT_MODEL: z.string().default('deepseek-chat'),
-  LLM_AUDIT_MODEL: z.string().default('deepseek-chat')
+  LLM_CHAT_MODEL: z.string().default('deepseek-flash'),
+  LLM_AUDIT_MODEL: z.string().default('deepseek-flash')
 })
 
 const parsed = envSchema.safeParse(process.env)

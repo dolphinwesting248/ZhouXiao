@@ -8,7 +8,8 @@
     "build": "tsc -p tsconfig.json && tsc-alias -p tsconfig.json",
     "start": "node dist/index.js",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "admin:create": "tsx src/db/createAdmin.ts"
+    "admin:create": "tsx src/db/createAdmin.ts",
+    "llm:test": "tsx src/db/testLlm.ts"
   },
   "dependencies": {
     "bcryptjs": "3.0.3",
