@@ -13,7 +13,6 @@ export const healthRouter = Router()
 const text = z.string().trim().max(255, '单个字段最多 255 个字符').optional().default('')
 
 const saveSchema = z.object({
-  date: dateKeySchema,
   sleep: text,
   diet: text,
   exercise: text,

@@ -25,7 +25,7 @@ ${images.some((url) => url.startsWith('/uploads/')) ? '请同时检查图片内�
       const parsed = JSON.parse(matched[0]) as { legal?: boolean; reason?: string }
       return { legal: parsed.legal !== false, reason: parsed.reason ?? '' }
     } catch {
-      // 解析失败时按文本内容兜底判断
+      return { legal: !/违规|不通过|false/i.test(text), reason: text.slice(0, 200) }
     }
   }
 

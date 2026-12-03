@@ -12,7 +12,12 @@ export function validate<T>(schema: ZodType<T>, source: Source = 'body'): Reques
       return
     }
 
-    Object.assign(req[source] as object, result.data)
+    Object.defineProperty(req, source, {
+      value: result.data,
+      writable: true,
+      enumerable: true,
+      configurable: true
+    })
     next()
   }
 }
