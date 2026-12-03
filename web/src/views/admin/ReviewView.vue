@@ -3,6 +3,7 @@ import { onMounted, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { http } from '@/api/http'
 import { formatDate } from '@/utils/validate'
+import PostCoverIcon from '@/components/community/PostCoverIcon.vue'
 
 type PendingPost = {
   id: number
@@ -96,7 +97,7 @@ onMounted(() => {
               :src="post.images[0]"
               fit="cover"
             />
-            <span v-else class="emoji">{{ post.images[0] }}</span>
+            <PostCoverIcon v-else :source="post.images[0]" :size="44" />
           </div>
           <h3>{{ post.title }}</h3>
           <p>{{ post.content }}</p>
@@ -127,7 +128,7 @@ onMounted(() => {
             fit="contain"
             class="gallery-image"
           />
-          <div v-else class="emoji-box">{{ active.images[imageIndex] }}</div>
+          <div v-else class="emoji-box"><PostCoverIcon :source="active.images[imageIndex]" :size="64" /></div>
           <template v-if="active.images.length > 1">
             <el-button class="nav prev" circle @click="prevImage">‹</el-button>
             <el-button class="nav next" circle @click="nextImage">›</el-button>

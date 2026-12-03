@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onMounted } from 'vue'
+import { TrendCharts, User } from '@element-plus/icons-vue'
 import { useProfileStore } from '@/stores/profile'
 
 const profileStore = useProfileStore()
@@ -28,13 +29,13 @@ onMounted(() => {
     <el-row :gutter="20" class="quick-row">
       <el-col :xs="24" :md="12">
         <el-card shadow="hover" class="quick-card" @click="$router.push({ name: 'records' })">
-          <h3>📈 每日打卡</h3>
+          <h3><el-icon><TrendCharts /></el-icon>每日打卡</h3>
           <p>记录作息、饮食、运动与心情，看看连续坚持了多少天。</p>
         </el-card>
       </el-col>
       <el-col :xs="24" :md="12">
         <el-card shadow="hover" class="quick-card" @click="$router.push({ name: 'community' })">
-          <h3>👥 健康社区</h3>
+          <h3><el-icon><User /></el-icon>健康社区</h3>
           <p>看看大家的健康日常，也可以分享你的记录与心得。</p>
         </el-card>
       </el-col>

@@ -4,6 +4,7 @@ import { ElMessage } from 'element-plus'
 import { Star, StarFilled } from '@element-plus/icons-vue'
 import { useCommunityStore, type Comment, type Post } from '@/stores/community'
 import { formatDate } from '@/utils/validate'
+import PostCoverIcon from '@/components/community/PostCoverIcon.vue'
 
 const props = defineProps<{ post: Post | null }>()
 const visible = defineModel<boolean>({ required: true })
@@ -108,7 +109,7 @@ function nextImage() {
             <el-button class="nav next" circle @click="nextImage">›</el-button>
           </template>
         </div>
-        <div v-else class="emoji-box">{{ currentImage }}</div>
+        <div v-else class="emoji-box"><PostCoverIcon :source="currentImage" :size="64" /></div>
       </div>
 
       <div class="tags">

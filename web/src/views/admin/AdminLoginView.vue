@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 import { http } from '@/api/http'
 import { useAuthStore } from '@/stores/auth'
+import { Setting } from '@element-plus/icons-vue'
 import { passwordRules, userNameRules } from '@/utils/validate'
 
 const router = useRouter()
@@ -44,7 +45,7 @@ async function submit() {
   <el-card class="auth-card" shadow="never">
     <template #header>
       <div class="card-head">
-        <h1>🎛️ 管理登录</h1>
+        <h1><el-icon><Setting /></el-icon>管理登录</h1>
         <p>昼晓内容审核与账号管理</p>
       </div>
     </template>

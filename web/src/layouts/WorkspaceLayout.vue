@@ -2,7 +2,7 @@
 import { computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessageBox } from 'element-plus'
-import { Sunrise } from '@element-plus/icons-vue'
+import { House, Sunrise, TrendCharts, User } from '@element-plus/icons-vue'
 import ChatDock from '@/components/chat/ChatDock.vue'
 import { useAuthStore } from '@/stores/auth'
 import { useProfileStore } from '@/stores/profile'
@@ -41,13 +41,16 @@ async function logout() {
 
       <el-menu :default-active="activeMenu" router class="workspace-menu">
         <el-menu-item index="/workspace" :route="{ name: 'workspace' }">
-          <span>🏠 首页</span>
+          <el-icon><House /></el-icon>
+          <span>首页</span>
         </el-menu-item>
         <el-menu-item index="/workspace/records" :route="{ name: 'records' }">
-          <span>📈 每日打卡</span>
+          <el-icon><TrendCharts /></el-icon>
+          <span>每日打卡</span>
         </el-menu-item>
         <el-menu-item index="/workspace/community" :route="{ name: 'community' }">
-          <span>👥 健康社区</span>
+          <el-icon><User /></el-icon>
+          <span>健康社区</span>
         </el-menu-item>
       </el-menu>
     </el-aside>

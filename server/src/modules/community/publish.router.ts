@@ -11,7 +11,7 @@ import { moderate } from '@/modules/community/moderation.service'
 
 export const publishRouter = Router()
 
-const placeholderImages = ['📝', '📚', '🌿', '🌱', '🍵', '🧘', '🏃', '🥗', '☀️', '🌙']
+const placeholderIcons = ['Memo', 'Reading', 'Food', 'Coffee', 'Basketball', 'Sunny', 'Moon', 'Dish', 'Cherry', 'Sunrise']
 
 const createSchema = z.object({
   title: z.string().trim().min(1, '请输入标题').max(50, '标题最多 50 个字符'),
@@ -40,7 +40,7 @@ publishRouter.post(
     const images =
       files.length > 0
         ? files.map((file) => `/uploads/${file.filename}`)
-        : [placeholderImages[Math.floor(Math.random() * placeholderImages.length)]]
+        : [`icon:${placeholderIcons[Math.floor(Math.random() * placeholderIcons.length)]}`]
 
     const verdict = await moderate(title, content, parsedTags, images)
 

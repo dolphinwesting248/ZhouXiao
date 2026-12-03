@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { ChatDotRound, Star, StarFilled } from '@element-plus/icons-vue'
 import type { Post } from '@/stores/community'
+import PostCoverIcon from '@/components/community/PostCoverIcon.vue'
 import { formatDate } from '@/utils/validate'
 
 const props = defineProps<{ post: Post }>()
@@ -23,7 +24,7 @@ function formatCount(value: number): string {
   <el-card shadow="hover" class="post-card" :class="{ fresh: post.isFresh }" @click="emit('open', post)">
     <div class="cover" :class="{ text: !isImage }">
       <el-image v-if="isImage" :src="cover" fit="cover" />
-      <span v-else class="emoji">{{ cover }}</span>
+      <PostCoverIcon v-else :source="cover" />
     </div>
 
     <div class="body">

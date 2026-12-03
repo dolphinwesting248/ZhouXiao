@@ -2,6 +2,7 @@
 import { computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessageBox } from 'element-plus'
+import { Briefcase, Lock, Setting } from '@element-plus/icons-vue'
 import { useAuthStore } from '@/stores/auth'
 
 const route = useRoute()
@@ -33,15 +34,18 @@ async function logout() {
   <el-container class="admin-shell">
     <el-aside width="220px" class="admin-aside">
       <div class="brand">
-        <span>🎛️ 昼晓管理</span>
+        <el-icon :size="18"><Setting /></el-icon>
+        <span>昼晓管理</span>
       </div>
 
       <el-menu :default-active="activeMenu" router class="admin-menu">
         <el-menu-item index="admin-review" :route="{ name: 'admin-review' }">
-          <span>🛡️ 内容审查</span>
+          <el-icon><Lock /></el-icon>
+          <span>内容审查</span>
         </el-menu-item>
         <el-menu-item v-if="canManageAccounts" index="admin-accounts" :route="{ name: 'admin-accounts' }">
-          <span>💼 账号管理</span>
+          <el-icon><Briefcase /></el-icon>
+          <span>账号管理</span>
         </el-menu-item>
       </el-menu>
     </el-aside>
